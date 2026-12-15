@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel
 
 
-class APIResultAction(str, Enum):
+class APIResultAction(StrEnum):
     """
     Enum for API result actions, representing the HTTP methods supported.
 

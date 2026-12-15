@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from authlib.integrations.starlette_client import OAuth
@@ -111,7 +111,7 @@ async def verify_oauth_customer_cred(oidc: OIDCUser = Depends(current_user), db:
         customer_by_email.oauth_id = oidc.sub
         customer_by_email.oauth_email = oidc.email
         customer_by_email.is_verified = True
-        customer_by_email.update_date = datetime.now(timezone.utc)
+        customer_by_email.update_date = datetime.now(UTC)
         db.add(customer_by_email)
         try:
             await db.flush()
@@ -174,7 +174,7 @@ async def verify_oauth_business_cred(oidc: OIDCUser = Depends(current_user), db:
         business_by_email.oauth_id = oidc.sub
         business_by_email.oauth_email = oidc.email
         business_by_email.is_verified = True
-        business_by_email.update_date = datetime.now(timezone.utc)
+        business_by_email.update_date = datetime.now(UTC)
         db.add(business_by_email)
         try:
             await db.flush()
