@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 import bcrypt
@@ -176,7 +176,7 @@ async def update_customer(customer: CustomerUpdate, db: AsyncSession = Depends(g
         customer_to_update.password = hashed_password.decode("utf-8")
         is_updated = True
     if is_updated:
-        customer_to_update.update_date = datetime.now(timezone.utc)
+        customer_to_update.update_date = datetime.now(UTC)
         try:
             await db.flush()
         except IntegrityError as expt:

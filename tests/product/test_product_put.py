@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from httpx import AsyncClient
@@ -14,8 +14,8 @@ from tests.product import _test_data_product
                 "name": "Updated Test Product",
                 "description": "Updated Fifth Test Product",
                 "category": "updated test",
-                "mfg_date": datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None).isoformat(),
-                "exp_date": datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None).isoformat(),
+                "mfg_date": datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None).isoformat(),
+                "exp_date": datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None).isoformat(),
                 "price": 1950.05,
             },
             "5c1c48fb",

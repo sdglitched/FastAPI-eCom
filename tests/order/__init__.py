@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi_ecom.database.models.order import Order
 from fastapi_ecom.database.models.order_details import OrderDetail
@@ -14,13 +14,13 @@ def _test_data_orders() -> dict[str, Order]:
         "test_order1": Order(
             uuid="feb2f4fa",  # Specific UUID for testing
             user_id="2c92f0e8",  # UUID from customer test data
-            order_date=datetime.now(timezone.utc),
+            order_date=datetime.now(UTC),
             total_price=590.0,
         ),
         "test_order2": Order(
             uuid="375339b1",  # Specific UUID for testing
             user_id="2b203687",  # UUID from customer test data
-            order_date=datetime.now(timezone.utc),
+            order_date=datetime.now(UTC),
             total_price=700.0,
         ),
     }

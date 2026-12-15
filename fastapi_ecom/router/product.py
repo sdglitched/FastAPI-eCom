@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -285,7 +285,7 @@ async def update_product(
         product_to_update.price = product.price
         is_updated = True
     if is_updated:
-        product_to_update.update_date = datetime.now(timezone.utc)
+        product_to_update.update_date = datetime.now(UTC)
         try:
             await db.flush()
         except Exception as expt:  # pragma: no cover
